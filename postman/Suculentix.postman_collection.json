@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "Suculentix API",
+    "_postman_id": "suculentix-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth Link",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"shopifyCustomerId\":\"123\",\"email\":\"user@example.com\",\"displayName\":\"User\"}"
+        },
+        "url": "{{baseUrl}}/auth/link"
+      }
+    },
+    {
+      "name": "Species",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/species"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: suculentix
+      POSTGRES_USER: suculentix
+      POSTGRES_PASSWORD: supersecret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://suculentix:supersecret@db:5432/suculentix
+      JWT_SECRET: change-me
+      SHOPIFY_API_SECRET: change-me
+      ADMIN_KEY: change-me
+      PORT: 8080
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+volumes:
+  pgdata:
